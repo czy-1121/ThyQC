@@ -1,6 +1,6 @@
 # Teacher code
 
-The rationale adapter uses a local LLaVA-Med model in LLaVA-NeXT format and an initial classification adapter in PEFT format. Install the repository requirements, including `accelerate` and `bitsandbytes`, in a PyTorch environment with a CUDA device that supports 4-bit quantization. Keep teacher inputs and generated outputs in authorized local directories.
+The rationale adapter uses a local LLaVA-Med model in LLaVA-NeXT format and an initial classification adapter in PEFT format. Install the repository requirements, including `accelerate` and `bitsandbytes`, in a PyTorch environment with a CUDA device that supports 4-bit quantization.
 
 ## Prepare physician supervision
 
@@ -34,4 +34,4 @@ python code/teacher/generate_teacher_structured_rationales.py \
   --out data/private/teacher_rationales.jsonl
 ```
 
-`generate_teacher_structured_rationales.py` writes `structured_rationale` keyed by the five task names and `teacher_probabilities` keyed by task and class. Pass the generated file to stage 1 as `--teacher-jsonl`, or as `--teacher-rationale-jsonl` when the probabilities are stored separately. The probability semantic-cost mode requires complete, usable explanations for the samples in its manifest.
+`generate_teacher_structured_rationales.py` writes `structured_rationale` keyed by the five task names and `teacher_probabilities` keyed by task and class. Pass the generated file to G2D-UOT student training as `--teacher-jsonl`, or as `--teacher-rationale-jsonl` when the probabilities are stored separately. The probability semantic-cost mode requires complete, usable explanations for the samples in its manifest.

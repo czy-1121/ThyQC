@@ -2,8 +2,6 @@
 
 ThyQC's labels describe acquisition quality for thyroid ultrasound research. Keep clinical images, labels, case-level results, teacher outputs and caches in a local, authorized directory such as `data/private/`. Store trained weights and run metrics in your local output directory.
 
-Use authorized clinical data for acquisition quality research. Patient re-identification, diagnosis, TI-RADS prediction, treatment and clinical decision-making are outside this use.
-
 | Local input | Required fields |
 | --- | --- |
 | `data/private/manifest.jsonl` | Each row has `sample_id`, `input_paths`, `student_label` keyed by task, `student_training.split` and `label_source`. GT-QDM reads the first path as the window and the final four as ordered frames. It uses `doctor_gold`-prefixed rows in their declared splits and `teacher`-prefixed rows with all five valid task labels and the required paths in the training split. A physician row takes priority when the same sample appears twice within a split. |
